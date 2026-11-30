@@ -21,6 +21,9 @@ const dbUrl = process.env.ATLASDB_URL;
 let dbPromise = null;
 
 async function connectDB() {
+    if (!dbUrl) {
+        throw new Error("ATLASDB_URL environment variable is not set");
+    }
     if (mongoose.connection.readyState === 1) return;
     if (!dbPromise) {
         dbPromise = mongoose.connect(dbUrl).then(() => {
@@ -35,34 +38,47 @@ async function connectDB() {
     }
 }
 
-connectDB().catch((err) => console.log(err));
+if (dbUrl) {
+    connectDB().catch((err) => console.log(err));
+}
 
 app.set("trust proxy", 1);
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
+app.get("/favicon.ico", (req, res) => res.status(204).end());
 app.use(async (req, res, next) => {
+    res.locals.currentPath = req.path;
+    res.locals.success = [];
+    res.locals.error = [];
+    res.locals.currUser = undefined;
     await connectDB();
     next();
 });
-const sessionSecret = process.env.SECRET;
+const sessionSecret = process.env.SECRET || process.env.SESSION_SECRET;
+if (!sessionSecret && process.env.NODE_ENV === "production") {
+    throw new Error("Set SECRET (or SESSION_SECRET) in the production environment.");
+}
 
-const store = MongoStore.create({
-    mongoUrl: dbUrl,
-    crypto: {
-        secret: sessionSecret,
-    },
-    touchAfter: 24 * 3600,
-});
+let store;
+if (dbUrl) {
+    store = MongoStore.create({
+        mongoUrl: dbUrl,
+        crypto: {
+            secret: sessionSecret,
+        },
+        touchAfter: 24 * 3600,
+    });
 
-store.on("error", (err) => {
-    console.log("ERROR in MONGO SESSION STORE", err);
-});
+    store.on("error", (err) => {
+        console.log("ERROR in MONGO SESSION STORE", err);
+    });
+}
 
 app.use(session({
     store,
-    secret: sessionSecret,
+    secret: sessionSecret || "wanderlust-local-development-secret",
     resave: false,
     saveUninitialized: false,
     cookie: {

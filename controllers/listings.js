@@ -1,12 +1,28 @@
 const Listing = require("../models/listing");
 const renderPage = require("../utils/renderPage.js");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
-const mapToken = process.env.MAP_TOKEN;
-const baseClient = mbxGeocoding({ accessToken: mapToken });
+
+let baseClient = null;
+
+function getGeocodingClient() {
+    const mapToken = process.env.MAP_TOKEN;
+    if (!mapToken) {
+        return null;
+    }
+    if (!baseClient) {
+        baseClient = mbxGeocoding({ accessToken: mapToken });
+    }
+    return baseClient;
+}
 
 async function geocodeLocation(location) {
     if (!location) return null;
-    const response = await baseClient
+    const geocodingClient = getGeocodingClient();
+    if (!geocodingClient) {
+        console.warn("MAP_TOKEN is not set; skipping geocoding.");
+        return null;
+    }
+    const response = await geocodingClient
         .forwardGeocode({
             query: location,
             limit: 1,
