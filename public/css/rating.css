@@ -1,0 +1,126 @@
+/* Starability Slot Rating Styles (self-contained SVG stars) */
+
+.starability-result {
+  position: relative;
+  flex-shrink: 0;
+  width: 150px;
+  height: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4d4d8' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 30px 30px;
+  font-size: 0.1em;
+  color: transparent;
+  overflow: hidden;
+  margin-bottom: 0;
+}
+
+.starability-result::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5b301' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 30px 30px;
+}
+
+.starability-result[data-rating="0"]::after {
+  width: 0;
+}
+
+.starability-result[data-rating="1"]::after {
+  width: 30px;
+}
+
+.starability-result[data-rating="2"]::after {
+  width: 60px;
+}
+
+.starability-result[data-rating="3"]::after {
+  width: 90px;
+}
+
+.starability-result[data-rating="4"]::after {
+  width: 120px;
+}
+
+.starability-result[data-rating="5"]::after {
+  width: 150px;
+}
+
+.starability-slot {
+  display: block;
+  position: relative;
+  width: 150px;
+  height: 34px;
+  padding: 0;
+  border: none;
+}
+
+.starability-slot > input {
+  position: absolute;
+  margin-right: -100%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.starability-slot > label {
+  position: relative;
+  display: inline-block;
+  float: left;
+  width: 30px;
+  height: 30px;
+  color: transparent;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5b301' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: 30px 30px;
+  font-size: 0.1em;
+  transition: transform 120ms ease;
+}
+
+.starability-slot > input:checked ~ label,
+.starability-slot > input:focus ~ label {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4d4d8' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+}
+
+.starability-slot > input:checked + label {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5b301' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+  animation: starability-slot-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.starability-slot > input.input-no-rate:checked ~ label {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4d4d8' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+}
+
+.starability-slot:hover > label {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23f5b301' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+}
+
+.starability-slot > label:hover ~ label {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30' viewBox='0 0 24 24'%3E%3Cpath fill='%23d4d4d8' d='M12 2.5l2.93 5.94 6.56.95-4.74 4.62 1.12 6.53L12 17.46l-5.87 3.08 1.12-6.53L2.51 9.39l6.56-.95z'/%3E%3C/svg%3E");
+}
+
+.starability-slot > label:hover {
+  transform: scale(1.08);
+}
+
+.starability-slot > input:focus-visible + label {
+  outline: 2px dotted #495057;
+  outline-offset: 2px;
+}
+
+@keyframes starability-slot-drop {
+  0% {
+    transform: translateY(-10px) scale(1.15);
+    opacity: 0.5;
+  }
+  65% {
+    transform: translateY(2px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}

@@ -1,0 +1,360 @@
+:root {
+    color-scheme: light;
+}
+
+html,
+body {
+    min-height: 100%;
+    background-color: #fff;
+    color: #212529;
+}
+
+body {
+    margin: 0;
+    font-family: "Plus Jakarta Sans",sans-serif;
+}
+
+.navbar {
+    background-color: #f8f9fa !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link {
+    color: #fe424d;
+    font-size: 2 rem;
+}
+
+.navbar .nav-link,
+.navbar .nav-link.active {
+    color: #000;
+}
+
+.navbar .nav-link:hover,
+.navbar .navbar-brand:hover {
+    color: #0d6efd;
+}
+
+.navbar .auth-link {
+    display: inline-block;
+    padding: 0.42rem 0.95rem !important;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+    text-align: center;
+    transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.navbar .auth-signup {
+    background-color: #fe424d;
+    color: #fff !important;
+}
+
+.navbar .auth-signup:hover {
+    background-color: #e0313d;
+    color: #fff !important;
+}
+
+.navbar .auth-login {
+    border: 1px solid #dee2e6;
+    color: #212529 !important;
+}
+
+.navbar .auth-login:hover {
+    border-color: #fe424d;
+    color: #fe424d !important;
+    background-color: #fff5f5;
+}
+
+.navbar .auth-logout {
+    border: 1px solid #fe424d;
+    color: #fe424d !important;
+}
+
+.navbar .auth-logout:hover {
+    background-color: #fe424d;
+    color: #fff !important;
+}
+
+.search-btn {
+    background-color: #fe424d;
+    color: #fff;
+    border-radius: 25px;
+    padding: 0 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+}
+
+.search-btn:hover {
+    background-color: #e0313d;
+    color: #fff;
+}
+
+.search-inp {
+    border-radius: 25px;
+    padding: 0.5rem 1.5rem;
+    font-size: 0.95rem;
+}
+
+.site-footer {
+    margin-top: 3rem;
+}
+
+.f-info {
+    min-height: 8rem;
+    padding: 1.5rem 1rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0.85rem;
+    text-align: center;
+}
+
+.f-info-socials,
+.f-info-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+.f-info-socials {
+    font-size: 1.2rem;
+}
+
+.f-info-links a {
+    color: #222;
+    text-decoration: none;
+}
+
+.f-info-links a:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+
+/*cards*/
+.card{
+    border:none !important;
+    margin-bottom: 2rem;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.75rem 1.5rem rgb(0 0 0 / 12%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card {
+        transition: none;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+
+.card-img-top{
+    border-radius:1rem !important;
+    width:100% !important;
+}
+
+.listing-card-image {
+    height: 16rem;
+    object-fit: cover;
+}
+
+.card-body{
+    padding:0  !important;
+}
+
+.card-text p{
+    font-weight:400;
+}
+
+.listing-show-card {
+    width: min(100%, 42rem);
+    overflow: hidden;
+    border: 1px solid #e9ecef !important;
+    border-radius: 1rem;
+}
+
+.listing-show-card .card-body {
+    padding: 1.5rem !important;
+}
+
+.listing-show-image {
+    width: 100%;
+    height: clamp(14rem, 42vw, 25rem);
+    object-fit: cover;
+}
+
+.listing-show-description {
+    color: #5c636a;
+    line-height: 1.65;
+}
+
+.listing-show-price {
+    margin-bottom: 0.75rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.listing-show-price span {
+    color: #6c757d;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.listing-show-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.reviews-section {
+    width: min(100%, 54rem);
+    margin-inline: auto;
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1rem;
+}
+
+.review-card {
+    height: 100%;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid #e9ecef !important;
+    border-radius: 1rem;
+    background: #fff;
+}
+
+.review-card .card-body {
+    padding: 0 !important;
+}
+
+.review-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+
+.review-rating {
+    color: #8a5a00;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.review-rating .fa-star {
+    color: #f4b400;
+}
+
+.review-date {
+    color: #6c757d;
+    font-size: 0.8rem;
+}
+
+.review-comment {
+    color: #495057;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.review-delete-form {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+}
+
+#map {
+    width: 100%;
+    height: clamp(16rem, 45vw, 25rem);
+    border: 1px solid #e9ecef;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.filters-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+#filters {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow-x: auto;
+    padding: 1rem 0 0.75rem;
+    scrollbar-width: none;
+}
+
+.tax-toggle {
+    border: 1px solid #dee2e6;
+    border-radius: 1rem;
+    height: 3.1rem;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+.tax-info {
+    display: none;
+    color: #6c757d;
+    font-size: 0.85rem;
+}
+
+#filters::-webkit-scrollbar {
+    display: none;
+}
+
+.filter {
+    flex: 0 0 auto;
+    text-align: center;
+    color: #212529;
+    opacity: 0.7;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0.25rem 0.2rem 0.45rem;
+    border-bottom: 2px solid transparent;
+    transition: opacity 150ms ease, border-color 150ms ease;
+}
+
+.filter:hover,
+.filter.active {
+    opacity: 1;
+    border-bottom-color: #212529;
+}
+
+.filter i {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+}
+
+.filter p {
+    font-size: 0.8rem;
+    margin: 0;
+    white-space: nowrap;
+}

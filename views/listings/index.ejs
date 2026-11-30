@@ -1,0 +1,158 @@
+<div class="filters-bar">
+  <div id="filters" role="toolbar" aria-label="Listing category filters">
+  <button type="button" class="filter active" data-filter="all">
+    <i class="fa-solid fa-fire" aria-hidden="true"></i>
+    <p>Trending</p>
+  </button>
+  <button type="button" class="filter" data-filter="rooms">
+    <i class="fa-solid fa-bed" aria-hidden="true"></i>
+    <p>Rooms</p>
+  </button>
+  <button type="button" class="filter" data-filter="cities">
+    <i class="fa-solid fa-mountain-city" aria-hidden="true"></i>
+    <p>Iconic Cities</p>
+  </button>
+  <button type="button" class="filter" data-filter="mountains">
+    <i class="fa-solid fa-mountain" aria-hidden="true"></i>
+    <p>Mountains</p>
+  </button>
+  <button type="button" class="filter" data-filter="castles">
+    <i class="fa-brands fa-fort-awesome" aria-hidden="true"></i>
+    <p>Castles</p>
+  </button>
+  <button type="button" class="filter" data-filter="pools">
+    <i class="fa-solid fa-person-swimming" aria-hidden="true"></i>
+    <p>Amazing Pools</p>
+  </button>
+  <button type="button" class="filter" data-filter="camping">
+    <i class="fa-solid fa-campground" aria-hidden="true"></i>
+    <p>Camping</p>
+  </button>
+  <button type="button" class="filter" data-filter="farms">
+    <i class="fa-solid fa-cow" aria-hidden="true"></i>
+    <p>Farms</p>
+  </button>
+  <button type="button" class="filter" data-filter="beach">
+    <i class="fa-solid fa-umbrella-beach" aria-hidden="true"></i>
+    <p>Beach</p>
+  </button>
+  <button type="button" class="filter" data-filter="arctic">
+    <i class="fa-regular fa-snowflake" aria-hidden="true"></i>
+    <p>Arctic</p>
+  </button>
+  <button type="button" class="filter" data-filter="domes">
+    <i class="fa-solid fa-igloo" aria-hidden="true"></i>
+    <p>Domes</p>
+  </button>
+  <button type="button" class="filter" data-filter="boats">
+    <i class="fa-solid fa-ship" aria-hidden="true"></i>
+    <p>Boats</p>
+  </button>
+  </div>
+
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+      <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+      <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+    </div>
+  </div>
+</div>
+
+<% if (allListings.length === 0) { %>
+  <div class="text-center py-5">
+    <h5 class="text-muted">No listings matched "<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"</h5>
+    <a href="/listings" class="btn btn-outline-dark mt-2">Show all listings</a>
+  </div>
+<% } else { %>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+  <% for (const listing of allListings) { %>
+    <% const rawImage = listing.imageUrl || (typeof listing.image === 'string' ? listing.image : listing.image?.url); %>
+    <% let imageUrl = rawImage || 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800'; %>
+    <% if (imageUrl.includes('unsplash.com/photos/')) imageUrl = 'https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800'; %>
+    <% if (imageUrl.startsWith('https://images.unsplash.com/')) imageUrl += (imageUrl.includes('?') ? '&' : '?') + 'auto=format&fit=crop&w=800&q=75'; %>
+    <% const searchText = `${listing.title || ''} ${listing.description || ''} ${listing.location || ''} ${listing.country || ''}`.toLowerCase(); %>
+    <div class="col listing-col" data-search="<%= searchText %>">
+      <a href="/listings/<%= listing._id %>" class="text-decoration-none text-dark">
+        <div class="card h-100">
+          <img
+            src="<%= imageUrl %>"
+            onerror="this.onerror=null;this.src='https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg?auto=compress&cs=tinysrgb&w=800';"
+            class="card-img-top listing-card-image"
+            alt="<%= listing.title %>"
+            loading="lazy"
+            decoding="async"
+          >
+          <div class="card-body">
+            <h5 class="card-title"><%= listing.title %></h5>
+            <p class="card-text mb-0">
+              ₹<span class="listing-price" data-base-price="<%= listing.price %>"><%= listing.price.toLocaleString("en-IN") %></span> / night
+              <i class="tax-info">&nbsp;(incl. 18% GST)</i>
+            </p>
+          </div>
+        </div>
+      </a>
+    </div>
+  <% } %>
+</div>
+<% } %>
+
+<script>
+  const filterKeywords = {
+    rooms: ["apartment", "stay", "room", "loft", "cabin", "cottage"],
+    cities: ["mumbai", "jaipur", "bengaluru", "pondicherry", "city", "old town"],
+    mountains: ["mountain", "manali", "shimla", "nainital", "rishikesh", "himalayan", "ghats"],
+    castles: ["heritage", "haveli", "castle", "palace"],
+    pools: ["pool", "villa", "resort"],
+    camping: ["camp", "tent", "treehouse", "cabin", "forest"],
+    farms: ["farmhouse", "countryside", "farm"],
+    beach: ["beach", "beachfront", "oceanfront", "goa", "alibaug", "varkala"],
+    arctic: ["snow", "arctic", "winter", "glacier"],
+    domes: ["dome", "igloo"],
+    boats: ["houseboat", "boat", "lake", "lakeside", "backwaters"],
+  };
+
+  const filterButtons = document.querySelectorAll("#filters .filter");
+  const listingCols = document.querySelectorAll(".listing-col");
+
+  filterButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const key = btn.dataset.filter;
+      const terms = filterKeywords[key] || [];
+      listingCols.forEach((col) => {
+        if (key === "all") {
+          col.classList.remove("d-none");
+          return;
+        }
+        const text = col.dataset.search || "";
+        const match = terms.some((t) => text.includes(t));
+        col.classList.toggle("d-none", !match);
+      });
+    });
+  });
+
+  const taxSwitch = document.getElementById("switchCheckDefault");
+  taxSwitch.addEventListener("change", () => {
+    const showTax = taxSwitch.checked;
+    document.querySelectorAll(".listing-price").forEach((priceEl) => {
+      const base = Number(priceEl.dataset.basePrice);
+      const amount = showTax ? Math.round(base * 1.18) : base;
+      priceEl.textContent = amount.toLocaleString("en-IN");
+    });
+    document.querySelectorAll(".tax-info").forEach((info) => {
+      info.style.display = showTax ? "inline" : "none";
+    });
+  });
+
+  const urlQuery = new URLSearchParams(window.location.search).get("q")?.trim();
+  if (urlQuery) {
+    const searchInput = document.querySelector(".search-inp");
+    if (searchInput && !searchInput.value) searchInput.value = urlQuery;
+    const lowerQ = urlQuery.toLowerCase();
+    listingCols.forEach((col) => {
+      const text = col.dataset.search || "";
+      col.classList.toggle("d-none", !text.includes(lowerQ));
+    });
+  }
+</script>

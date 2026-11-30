@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-md navbar-light bg-light border-bottom sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/listings" aria-label="Explore listings"><i class="fa-solid fa-compass" aria-hidden="true"></i></a>
+
+        <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNavAltMarkup"
+         >
+
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+            <div class="navbar-nav">
+                <a class="nav-link" href="/listings">Explore</a>
+            </div>
+            <div class="navbar-nav ms-auto my-2 my-md-0">
+                <form class="d-flex search-form" role="search" action="/listings" method="GET">
+                    <input
+                        class="form-control me-2 search-inp"
+                        type="search"
+                        name="q"
+                        value="<%= typeof searchQuery !== 'undefined' ? searchQuery : '' %>"
+                        placeholder="Search destinations"
+                        aria-label="Search destinations"
+                    />
+                    <button class="btn search-btn" type="submit">
+                        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                        <span>Search</span>
+                    </button>
+                </form>
+            </div>
+            <div class="navbar-nav ms-auto align-items-md-center gap-2 mt-2 mt-md-0">
+                <a class="nav-link" href="/listings/new">Airbnb your home</a>
+                <% if (typeof currUser === "undefined" || !currUser) { %>
+                    <a class="nav-link auth-link auth-signup" href="/signup"><b>Sign up</b></a>
+                    <a class="nav-link auth-link auth-login" href="/login"><b>Log in</b></a>
+                <% } else { %>
+                    <a class="nav-link auth-link auth-logout" href="/logout"><b>Log out</b></a>
+                <% } %>
+            </div>
+        </div>
+    </div>
+</nav>
