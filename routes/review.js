@@ -3,7 +3,7 @@ const router = express.Router({ mergeParams: true });
 const wrapAsync = require("../utils/wrapasync.js");
 const ExpressError = require("../utils/ExpressError.js");
 const reviewJoiSchema = require("../schema.js").reviewSchema;
-const { isLoggedIn } = require("../middleware.js");
+const { isLoggedIn } = require("../utils/middleware.js");
 const reviewController = require("../controllers/reviews.js");
 
 function validateReview(req, res, next) {
