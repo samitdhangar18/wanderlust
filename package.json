@@ -2,7 +2,7 @@
   "name": "major-project-wanderlust",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node app.js"
@@ -12,7 +12,7 @@
   "license": "ISC",
   "type": "commonjs",
   "engines": {
-    "node": "26.10.0"
+    "node": "26.x"
   },
   "dependencies": {
     "@mapbox/mapbox-sdk": "^0.16.2",

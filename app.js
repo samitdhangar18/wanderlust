@@ -17,16 +17,35 @@ const LocalStrategy=require("passport-local");
 const User=require("./models/user.js");
 const userRouter=require("./routes/user.js");
 
-//const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";
-const dbUrl=process.env.ATLASDB_URL;
-mongoose.connect(dbUrl)
-    .then(() => console.log("connected to DB"))
-    .catch((err) => console.log(err));
+const dbUrl = process.env.ATLASDB_URL;
+let dbPromise = null;
 
+async function connectDB() {
+    if (mongoose.connection.readyState === 1) return;
+    if (!dbPromise) {
+        dbPromise = mongoose.connect(dbUrl).then(() => {
+            console.log("connected to DB");
+        });
+    }
+    try {
+        await dbPromise;
+    } catch (err) {
+        dbPromise = null;
+        throw err;
+    }
+}
+
+connectDB().catch((err) => console.log(err));
+
+app.set("trust proxy", 1);
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use(async (req, res, next) => {
+    await connectDB();
+    next();
+});
 const sessionSecret = process.env.SECRET;
 
 const store = MongoStore.create({
@@ -91,9 +110,9 @@ app.use((req, res, next) => {
 
 
 
-// app.get("/", (req, res) => {
-//     res.send("Hi,I am root");
-// });
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews", reviewRouter);
@@ -119,6 +138,11 @@ app.use(async (err, req, res, next) => {
     }
 });
 
-app.listen(8080, () => {
-    console.log("server is listening to the port 8080");
-});
+if (require.main === module) {
+    const port = process.env.PORT || 8080;
+    app.listen(port, () => {
+        console.log(`server is listening to the port ${port}`);
+    });
+}
+
+module.exports = app;
